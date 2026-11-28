@@ -1,0 +1,12 @@
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+
+/widget/*
+  Access-Control-Allow-Origin: *
+
+/src/*
+  Access-Control-Allow-Origin: *

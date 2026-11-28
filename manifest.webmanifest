@@ -1,0 +1,52 @@
+{
+  "name": "Local Train Route Bot",
+  "short_name": "Train Bot",
+  "description": "Mumbai suburban local train route planner around deadlines, megablocks, and delays.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1ea",
+  "theme_color": "#0b5cad",
+  "categories": ["navigation", "travel", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plan Bandra to Panvel",
+      "short_name": "Bandra → Panvel",
+      "url": "./?q=Bandra%20to%20Panvel,%20bus%20at%2010%20am",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Plan Dadar to Thane",
+      "short_name": "Dadar → Thane",
+      "url": "./?q=Dadar%20to%20Thane,%20reach%20by%207:30%20pm",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

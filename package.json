@@ -1,0 +1,7 @@
+{
+  "name": "mumbai-train-route-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Installable PWA and embeddable route bot widget for Mumbai suburban local trains."
+}

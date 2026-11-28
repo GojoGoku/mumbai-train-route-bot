@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mumbai Local Train Route Bot">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b5cad"/>
+      <stop offset="100%" stop-color="#123a6e"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="488" height="488" rx="112" fill="url(#g)"/>
+  <rect x="132" y="92" width="248" height="276" rx="46" fill="#ffffff"/>
+  <rect x="164" y="128" width="184" height="96" rx="20" fill="#123a6e"/>
+  <rect x="132" y="242" width="248" height="28" fill="#178a6b"/>
+  <circle cx="180" cy="312" r="21" fill="#ffd24c"/>
+  <circle cx="332" cy="312" r="21" fill="#ffd24c"/>
+  <path d="M184 374 L144 434 M328 374 L368 434 M162 406 H350" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+</svg>

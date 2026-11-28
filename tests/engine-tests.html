@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Train Engine Unit Tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; max-width: 820px; margin: 0 auto; }
+    .pass { color: #1b7a43; }
+    .fail { color: #b3261e; font-weight: 700; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Mumbai Train Route Bot — Engine Tests</h1>
+  <div id="summary">Running...</div>
+  <ul id="results"></ul>
+  <script type="module">
+    import {
+      findStations,
+      parseTime,
+      processQuery
+    } from '../src/engine.js';
+    import { handlePlanRequest } from '../src/api-handler.js';
+
+    const results = document.getElementById('results');
+    const summary = document.getElementById('summary');
+    let passed = 0;
+    let failed = 0;
+
+    async function test(name, fn) {
+      const li = document.createElement('li');
+      try {
+        await fn();
+        passed++;
+        li.className = 'pass';
+        li.textContent = 'PASS: ' + name;
+      } catch (err) {
+        failed++;
+        li.className = 'fail';
+        li.textContent = 'FAIL: ' + name + ' — ' + err.message;
+      }
+      results.appendChild(li);
+    }
+
+    function assert(cond, msg) {
+      if (!cond) throw new Error(msg || 'Assertion failed');
+    }
+
+    const fixedNow = new Date(2026, 10, 28, 7, 30, 0); // Saturday 7:30 AM
+
+    await test('findStations recognizes aliases like cst and belapur', () => {
+      const s = findStations('from cst to belapur');
+      assert(s[0] === 'CSMT' && s[1] === 'CBD Belapur', `Got ${JSON.stringify(s)}`);
+    });
+
+    await test('parseTime parses 10 am and 7:30 pm', () => {
+      assert(parseTime('bus at 10 am').mins === 600, '10 am should be 600');
+      assert(parseTime('reach by 7:30 pm').mins === 1170, '7:30 pm should be 1170');
+    });
+
+    await test('plans Bandra to Panvel route with deadline', () => {
+      const res = processQuery('Bandra to Panvel, bus at 10 am', { blocks: [], delays: [] }, {}, fixedNow);
+      assert(res.kind === 'route', `Expected route, got ${res.kind}`);
+      assert(res.options.length >= 1, 'Expected at least 1 option');
+      assert(res.options[0].leaveByFormatted, 'Expected leaveByFormatted');
+    });
+
+    await test('megablock on Harbour line Kurla-Vashi reroutes Bandra to Panvel', () => {
+      const b = processQuery('megablock on harbour line between Kurla and Vashi', { blocks: [], delays: [] }, {}, fixedNow);
+      assert(b.kind === 'block', 'Expected block added');
+      const r = processQuery('Bandra to Panvel, bus at 10 am', b.nextState, {}, fixedNow);
+      assert(r.kind === 'route', 'Expected fallback route');
+      const usesTh = r.options[0].legs.some((l) => l.line === 'TH');
+      assert(usesTh, 'Expected fallback via Trans-Harbour (TH)');
+    });
+
+    await test('line delay increases total route duration', () => {
+      const base = processQuery('Dadar to Thane, reach by 7:30 pm', { blocks: [], delays: [] }, {}, fixedNow);
+      const d = processQuery('central line delay 20 min', { blocks: [], delays: [] }, {}, fixedNow);
+      const delayed = processQuery('Dadar to Thane, reach by 7:30 pm', d.nextState, {}, fixedNow);
+      assert(delayed.options[0].typical >= base.options[0].typical + 20, 'Expected +20 min typical time');
+    });
+
+    await test('clear resets megablocks and delays', () => {
+      const d = processQuery('western line delay 15 min', { blocks: [], delays: [] }, {}, fixedNow);
+      const c = processQuery('clear', d.nextState, {}, fixedNow);
+      assert(c.kind === 'clear' && c.nextState.delays.length === 0 && c.nextState.blocks.length === 0, 'Expected empty state');
+    });
+
+    function makeMockReq(url, headersObj = {}) {
+      const lower = {};
+      Object.entries(headersObj).forEach(([k, v]) => { lower[k.toLowerCase()] = v; });
+      return {
+        method: 'GET',
+        url,
+        headers: { get: (k) => lower[String(k).toLowerCase()] ?? null }
+      };
+    }
+
+    await test('API handler rejects missing API key when TRAIN_BOT_API_KEYS is set', async () => {
+      const req = makeMockReq('https://example.com/api/plan?q=Bandra+to+Panvel');
+      const res = await handlePlanRequest(req, { TRAIN_BOT_API_KEYS: 'secret_1' });
+      assert(res.status === 401, `Expected 401, got ${res.status}`);
+    });
+
+    await test('API handler rejects disallowed Origin for key', async () => {
+      const req = makeMockReq('https://example.com/api/plan?q=Bandra+to+Panvel', {
+        'X-API-Key': 'secret_1',
+        'Origin': 'https://evil.com'
+      });
+      const res = await handlePlanRequest(req, {
+        TRAIN_BOT_API_KEYS: JSON.stringify({ secret_1: ['https://client.com'] })
+      });
+      assert(res.status === 403, `Expected 403, got ${res.status}`);
+    });
+
+    await test('API handler accepts valid key + origin and merges live alerts', async () => {
+      const req = makeMockReq('https://example.com/api/plan?q=Bandra+to+Panvel,+bus+at+10+am', {
+        'X-API-Key': 'secret_1',
+        'Origin': 'https://client.com'
+      });
+      const res = await handlePlanRequest(req, {
+        TRAIN_BOT_API_KEYS: JSON.stringify({ secret_1: ['https://client.com'] }),
+        TRAIN_BOT_LIVE_ALERTS: JSON.stringify({ blocks: [{ line: 'H', a: 'Kurla', b: 'Vashi' }], delays: [] })
+      });
+      assert(res.status === 200, `Expected 200, got ${res.status}`);
+      const data = await res.json();
+      assert(data.ok && data.authMode === 'licensed', 'Expected licensed mode');
+      assert(data.options[0].legs.some((l) => l.line === 'TH'), 'Expected live block to reroute via TH');
+    });
+
+    summary.textContent = `Completed: ${passed} passed, ${failed} failed`;
+    summary.dataset.status = failed === 0 ? 'all-passed' : 'failed';
+  </script>
+</body>
+</html>

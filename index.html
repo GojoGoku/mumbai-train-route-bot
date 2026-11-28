@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Local Train Route Bot — Mumbai Suburban Planner</title>
+  <meta name="description" content="Plan Mumbai local train routes around deadlines, megablocks, and delays. Installable PWA that works offline.">
+  <meta name="theme-color" content="#0b5cad">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Train Bot">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <img class="brand-icon" src="./icons/icon.svg" alt="" width="32" height="32">
+        <div>
+          <h1>Local Train Route Bot</h1>
+          <span class="tag">Mumbai suburban planner · Works offline</span>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <span id="netBadge" class="status-pill" title="Offline cache status">Ready</span>
+        <button id="themeBtn" class="hdr-btn" type="button" title="Switch light/dark theme">Theme: Auto</button>
+        <a class="hdr-btn" href="./widget/demo-train-app.html">Embed in Train App</a>
+        <a class="hdr-btn" href="./sell.html">Sell / White-Label</a>
+        <button id="installBtn" class="hdr-btn primary" type="button" hidden>Install App</button>
+      </div>
+    </header>
+
+    <div class="notice">
+      Train times and gaps here are typical estimates, not live data. Tell the bot today's megablock and delays and it plans around them. Always check the railway's official notice before you leave.
+    </div>
+
+    <main>
+      <div class="chat-col">
+        <section id="log" aria-live="polite" aria-label="Conversation"></section>
+        <form class="composer" id="form" autocomplete="off">
+          <input id="q" type="text" placeholder="Example: Bandra to Panvel, bus at 10 am" aria-label="Your message">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+
+      <aside class="side">
+        <details id="alertsBox">
+          <summary id="alertsTitle">Today's megablocks and delays (0)</summary>
+          <div class="side-body">
+            <div id="alerts"></div>
+            <button id="clearAlertsBtn" class="side-action" type="button" hidden>Clear all alerts</button>
+          </div>
+        </details>
+
+        <details id="setBox">
+          <summary>Settings</summary>
+          <div class="side-body">
+            <label for="dayType">Day type
+              <select id="dayType">
+                <option value="auto">Auto (from today's date)</option>
+                <option value="weekday">Weekday</option>
+                <option value="sunday">Sunday</option>
+              </select>
+            </label>
+            <label for="access">Minutes to reach the first station
+              <input id="access" type="number" min="0" max="120" value="15">
+            </label>
+            <label for="egress">Minutes from the last station to your final place
+              <input id="egress" type="number" min="0" max="120" value="15">
+            </label>
+          </div>
+        </details>
+
+        <details>
+          <summary>Stations I know</summary>
+          <div class="side-body">
+            <input id="stnFilter" class="stn-filter" type="search" placeholder="Filter stations..." aria-label="Filter stations">
+            <div class="stn" id="stn"></div>
+          </div>
+        </details>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

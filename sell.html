@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sell &amp; License — Local Train Route Bot</title>
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f1ea;
+      color: #17212b;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #fff; color: #17212b; border: 1px solid #d7d0c3;
+      border-radius: 9px; padding: 8px 14px; text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer;
+    }
+    .btn.primary { background: #0b5cad; color: #fff; border-color: #0b5cad; }
+    .hero {
+      background: linear-gradient(135deg, #0b5cad, #123a6e);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; }
+    .hero p { margin: 0; max-width: 68ch; opacity: 0.92; }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #ddd7ca;
+      border-radius: 14px;
+      padding: 18px;
+      min-width: 0;
+    }
+    .card.featured { border: 2px solid #0b5cad; }
+    .price { font-size: 26px; font-weight: 700; margin: 8px 0; }
+    .price small { font-size: 13px; font-weight: 500; color: #5d6a76; }
+    ul { padding-left: 18px; margin: 10px 0 0; }
+    li { margin: 5px 0; font-size: 14px; }
+    .config-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5d6a76; margin-bottom: 12px; }
+    input, select {
+      background: #f8f6f1; border: 1px solid #d7d0c3; border-radius: 8px; padding: 8px 10px; font: inherit; color: #17212b;
+    }
+    pre {
+      background: #141b22; color: #e6edf3; padding: 12px; border-radius: 10px;
+      overflow-x: auto; font-size: 12.5px; margin: 10px 0;
+    }
+    .notice {
+      background: #fff2d9; border-left: 4px solid #a15c00; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-top: 20px;
+    }
+    @media (max-width: 860px) { .config-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div><strong>Local Train Route Bot</strong> · Commercial &amp; White-Label Kit</div>
+      <div class="nav">
+        <a class="btn" href="./index.html">Open PWA App</a>
+        <a class="btn" href="./widget/demo-train-app.html">Train App Demo</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Add a Megablock-Aware Mumbai Train Bot to Any App</h1>
+      <p>Sell hosted API access (with API keys &amp; domain allowlists) or license the white-label widget to commute apps, travel portals, colleges, and local businesses.</p>
+    </section>
+
+    <section class="plans" aria-label="Commercial packages">
+      <div class="card">
+        <h2>Hosted Widget / API</h2>
+        <div class="price">₹999 <small>/ month (suggested)</small></div>
+        <p>You host on Vercel or Cloudflare; buyers embed 2 lines of HTML or call <code>/api/plan</code>.</p>
+        <ul>
+          <li>Customer API key + origin lock (<code>TRAIN_BOT_API_KEYS</code>)</li>
+          <li>Central megablock &amp; delay feed (<code>TRAIN_BOT_LIVE_ALERTS</code>)</li>
+          <li>Zero server setup for the buyer</li>
+        </ul>
+      </div>
+
+      <div class="card featured">
+        <h2>White-Label License</h2>
+        <div class="price">₹4,999 <small>one-time (suggested)</small></div>
+        <p>Buyers get custom branding, accent color, and zero third-party "Powered by" footer.</p>
+        <ul>
+          <li>Custom <code>title</code>, <code>subtitle</code>, and <code>accent</code></li>
+          <li><code>powered-by="none"</code> white-label flag</li>
+          <li>Inline tab or floating drawer mode</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Full Source + City Pack</h2>
+        <div class="price">₹14,999 <small>per company (suggested)</small></div>
+        <p>Full source license so a train/travel company can self-host or add new metro/rail lines.</p>
+        <ul>
+          <li>Includes PWA, Widget, and Serverless API</li>
+          <li>Editable station &amp; headway table in <code>src/engine.js</code></li>
+          <li>Ready for Google Play TWA packaging</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="config-grid">
+      <div class="card">
+        <h2>White-Label Widget Builder</h2>
+        <label>Widget Title
+          <input id="cfgTitle" type="text" value="MyTrain Route Assistant">
+        </label>
+        <label>Subtitle (leave blank or set "none" to hide)
+          <input id="cfgSub" type="text" value="Fastest route around megablocks">
+        </label>
+        <label>Brand Accent Color
+          <input id="cfgColor" type="color" value="#0b5cad">
+        </label>
+        <label>Mode
+          <select id="cfgMode">
+            <option value="inline" selected>Inline (inside a tab/page)</option>
+            <option value="floating">Floating button (bottom-right)</option>
+          </select>
+        </label>
+        <label>Optional Hosted API Key (leave blank for offline client engine)
+          <input id="cfgKey" type="text" placeholder="tb_live_client1">
+        </label>
+
+        <strong>Copy-paste embed code for your buyer:</strong>
+        <pre id="snippet"></pre>
+        <button class="btn primary" type="button" id="copySnippet">Copy Embed Code</button>
+      </div>
+
+      <div class="card">
+        <h2>Live Buyer Preview</h2>
+        <mumbai-train-bot
+          id="previewBot"
+          mode="inline"
+          title="MyTrain Route Assistant"
+          subtitle="Fastest route around megablocks"
+          accent="#0b5cad">
+        </mumbai-train-bot>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Note before selling:</strong> Keep the standard commuter notice visible — route durations and train gaps in <code>src/engine.js</code> are typical estimates, not an official live Indian Railways / CRIS feed. Update <code>alerts.json</code> or <code>TRAIN_BOT_LIVE_ALERTS</code> for real Sunday megablocks.
+    </div>
+  </div>
+
+  <script type="module">
+    import './widget/train-bot-widget.js';
+
+    const titleIn = document.getElementById('cfgTitle');
+    const subIn = document.getElementById('cfgSub');
+    const colorIn = document.getElementById('cfgColor');
+    const modeIn = document.getElementById('cfgMode');
+    const keyIn = document.getElementById('cfgKey');
+    const snippetEl = document.getElementById('snippet');
+    const preview = document.getElementById('previewBot');
+    const copyBtn = document.getElementById('copySnippet');
+
+    function sync() {
+      const title = titleIn.value.trim() || 'Train Route Bot';
+      const sub = subIn.value.trim();
+      const color = colorIn.value;
+      const mode = modeIn.value;
+      const key = keyIn.value.trim();
+
+      preview.setAttribute('title', title);
+      preview.setAttribute('accent', color);
+      if (sub.toLowerCase() === 'none' || !sub) {
+        preview.setAttribute('powered-by', 'none');
+        preview.removeAttribute('subtitle');
+      } else {
+        preview.removeAttribute('powered-by');
+        preview.setAttribute('subtitle', sub);
+      }
+
+      const attrs = [
+        `title="${title}"`,
+        sub && sub.toLowerCase() !== 'none' ? `subtitle="${sub}"` : `powered-by="none"`,
+        `accent="${color}"`,
+        mode === 'inline' ? 'mode="inline"' : 'position="bottom-right"',
+        key ? `api-url="https://YOUR-SITE.vercel.app/api/plan" api-key="${key}"` : ''
+      ].filter(Boolean).join('\n  ');
+
+      snippetEl.textContent =
+`<script type="module" src="https://YOUR-SITE.vercel.app/widget/train-bot-widget.js"><\/script>
+<mumbai-train-bot
+  ${attrs}>
+</mumbai-train-bot>`;
+    }
+
+    [titleIn, subIn, colorIn, modeIn, keyIn].forEach((el) => el.addEventListener('input', sync));
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(snippetEl.textContent);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy Embed Code'; }, 1400);
+      } catch {
+        copyBtn.textContent = 'Copy manually';
+      }
+    });
+    sync();
+  </script>
+</body>
+</html>

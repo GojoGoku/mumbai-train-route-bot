@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embed in Any Train App — Live Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #eef2f6;
+      color: #16202a;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 96px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 24px; }
+    .back { color: #0b5cad; text-decoration: none; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 20px; }
+    .card {
+      min-width: 0;
+      background: #fff;
+      border: 1px solid #d7dfe7;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    h2 { margin: 0 0 10px; font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #ebeff4; }
+    th { color: #5b6875; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; color: #fff; font-size: 12px; font-weight: 600; }
+    .w { background: #1f6fd1; } .c { background: #c4352b; } .h { background: #178a6b; }
+    pre {
+      background: #141b22;
+      color: #e6edf3;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12.5px;
+    }
+    .events {
+      background: #f6f8fa;
+      border: 1px solid #dce3ea;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      min-height: 64px;
+    }
+    .ask-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ask-row button {
+      background: #0b5cad;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Sample Train App + Embedded Route Bot</h1>
+        <div>Demonstrates both <strong>inline tab embedding</strong> and the <strong>floating assistant button</strong> (bottom-right).</div>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a class="back" href="../sell.html">Sell / White-Label</a>
+        <a class="back" href="../index.html">← Back to Standalone PWA</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Mock Host Train App: Suburban Timetable</h2>
+        <table>
+          <thead>
+            <tr><th>Train</th><th>Line</th><th>Departs</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Churchgate – Virar Fast</td>
+              <td><span class="badge w">Western</span></td>
+              <td>10:04 AM</td>
+              <td><button class="ask-inline" data-q="Dadar to Virar, reach by 11:30 am">Ask Bot</button></td>
+            </tr>
+            <tr>
+              <td>CSMT – Kalyan Slow</td>
+              <td><span class="badge c">Central</span></td>
+              <td>10:09 AM</td>
+              <td><button class="ask-inline" data-q="CSMT to Thane, reach by 11 am">Ask Bot</button></td>
+            </tr>
+            <tr>
+              <td>CSMT – Panvel Harbour</td>
+              <td><span class="badge h">Harbour</span></td>
+              <td>10:15 AM</td>
+              <td><button class="ask-inline" data-q="Bandra to Panvel, bus at 11:30 am">Ask Bot</button></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>1. Drop into any Train Web App (2 lines)</h2>
+        <pre>&lt;script type="module" src="https://YOUR-SITE.vercel.app/widget/train-bot-widget.js"&gt;&lt;/script&gt;
+&lt;mumbai-train-bot title="Train Route Bot" accent="#0b5cad"&gt;&lt;/mumbai-train-bot&gt;</pre>
+
+        <h2>2. Or embed inline inside a tab</h2>
+        <pre>&lt;mumbai-train-bot mode="inline" access-mins="10" egress-mins="10"&gt;&lt;/mumbai-train-bot&gt;</pre>
+
+        <h2>3. Call the JSON API from Android / Flutter / iOS</h2>
+        <pre>GET /api/plan?q=Bandra+to+Panvel,+bus+at+10+am</pre>
+
+        <h2>Host App Event Listener (<code>route-planned</code>)</h2>
+        <div class="events" id="eventLog">Plan a route inside the embedded bot to see live events sent to the host train app.</div>
+      </div>
+
+      <div class="card">
+        <h2>Inline Embedded Bot</h2>
+        <div class="ask-row">
+          <button type="button" id="simBlock">Simulate Harbour Megablock</button>
+          <button type="button" id="simRoute">Plan Bandra → Panvel</button>
+        </div>
+        <mumbai-train-bot id="inlineBot" mode="inline" title="Suburban Route Assistant"></mumbai-train-bot>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating assistant widget (bottom-right) -->
+  <mumbai-train-bot title="Quick Route Bot" position="bottom-right"></mumbai-train-bot>
+
+  <script type="module">
+    import './train-bot-widget.js';
+    const inlineBot = document.getElementById('inlineBot');
+    const eventLog = document.getElementById('eventLog');
+
+    inlineBot.addEventListener('route-planned', (e) => {
+      const { from, to, dayLabel, options } = e.detail;
+      const best = options[0];
+      eventLog.textContent = `Host app received route-planned: ${from} → ${to} (${dayLabel}) · Best option: ${Math.round(best.typical)} min typical, ${best.transfers} change(s).`;
+    });
+
+    document.getElementById('simBlock').addEventListener('click', () => {
+      inlineBot.ask('megablock on harbour line between Kurla and Vashi');
+    });
+    document.getElementById('simRoute').addEventListener('click', () => {
+      inlineBot.ask('Bandra to Panvel, bus at 10 am');
+    });
+    document.querySelectorAll('.ask-inline').forEach((btn) => {
+      btn.addEventListener('click', () => inlineBot.ask(btn.dataset.q));
+    });
+  </script>
+</body>
+</html>
